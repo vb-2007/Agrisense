@@ -1,0 +1,18 @@
+{
+  "Sugarcane": [
+    { "market": "Nashik", "district": "Nashik", "state": "Maharashtra", "min": 280, "max": 340, "modal": 310, "unit": "Rs/quintal" },
+    { "market": "Lasalgaon", "district": "Nashik", "state": "Maharashtra", "min": 275, "max": 330, "modal": 300, "unit": "Rs/quintal" }
+  ],
+  "Cotton": [
+    { "market": "Nashik", "district": "Nashik", "state": "Maharashtra", "min": 6800, "max": 7600, "modal": 7200, "unit": "Rs/quintal" },
+    { "market": "Malegaon", "district": "Nashik", "state": "Maharashtra", "min": 6700, "max": 7450, "modal": 7100, "unit": "Rs/quintal" }
+  ],
+  "Wheat": [
+    { "market": "Nashik", "district": "Nashik", "state": "Maharashtra", "min": 2150, "max": 2450, "modal": 2300, "unit": "Rs/quintal" },
+    { "market": "Sinnar", "district": "Nashik", "state": "Maharashtra", "min": 2100, "max": 2400, "modal": 2260, "unit": "Rs/quintal" }
+  ],
+  "Tomato": [
+    { "market": "Nashik", "district": "Nashik", "state": "Maharashtra", "min": 900, "max": 1800, "modal": 1350, "unit": "Rs/quintal" },
+    { "market": "Lasalgaon", "district": "Nashik", "state": "Maharashtra", "min": 850, "max": 1700, "modal": 1250, "unit": "Rs/quintal" }
+  ]
+}

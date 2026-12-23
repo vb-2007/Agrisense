@@ -1,0 +1,136 @@
+/*
+ * This file is ONLY for things Tailwind utilities and inline styles
+ * genuinely can't reach:
+ *   - Leaflet's own DOM (zoom buttons, popups, attribution) — it ships
+ *     light-theme CSS and isn't a React component, so it can't be styled
+ *     via props or className the way the rest of the app is
+ *   - Browser chrome (scrollbars, text selection, focus rings)
+ *
+ * Everything else — colors, spacing, layout — stays in App.jsx as inline
+ * style={{}} using the `C` token object or Tailwind classes, per
+ * DESIGN.md. The custom properties below intentionally MIRROR `C` in
+ * App.jsx exactly; if you change a color there, update it here too.
+ */
+
+:root {
+  --ags-bg: #f5f6ef;
+  --ags-panel: #ffffff;
+  --ags-panel-alt: #eef1e5;
+  --ags-border: #dee4d2;
+  --ags-border-soft: #e8ece0;
+  --ags-text: #1d2a1e;
+  --ags-text-muted: #5b6b58;
+  --ags-veg: #3c7a34;
+  --ags-water: #276c8a;
+  --ags-signal: #b33b2e;
+  /* The Leaflet/pixel-grid map panels stay a deliberate dark "night
+     surface" inset into the light shell (see App.jsx design-tokens
+     comment) — kept as its own variable since it no longer matches
+     --ags-bg the way it did in the old all-dark theme. */
+  --ags-map-bg: #0b120e;
+}
+
+/* ---------------------------------------------------------------------
+   Scrollbar theming (WebKit + Firefox) — the default light scrollbar
+   looks jarring against the dark "mission control" palette.
+   --------------------------------------------------------------------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ags-border) var(--ags-bg);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--ags-bg);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--ags-border);
+  border-radius: 6px;
+  border: 2px solid var(--ags-bg);
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--ags-text-muted);
+}
+
+/* ---------------------------------------------------------------------
+   Smooth scroll for the sidebar's in-page section links.
+   --------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Text selection + focus rings — default browser blue clashes with the
+   green/amber palette everywhere else in the app.
+   --------------------------------------------------------------------- */
+::selection {
+  background: var(--ags-veg);
+  color: var(--ags-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ags-veg);
+  outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------------
+   Leaflet overrides — the map library ships its own light-theme CSS for
+   these elements and renders them outside React's control, so they can't
+   be styled via className/style props on <MapContainer> etc.
+   --------------------------------------------------------------------- */
+.leaflet-container {
+  background: var(--ags-map-bg) !important;
+  font-family: inherit;
+}
+
+.leaflet-control-zoom a {
+  background-color: var(--ags-panel) !important;
+  color: var(--ags-text) !important;
+  border-color: var(--ags-border) !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: var(--ags-panel-alt) !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(10, 15, 12, 0.75) !important;
+  color: var(--ags-text-muted) !important;
+}
+
+.leaflet-control-attribution a {
+  color: var(--ags-water) !important;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--ags-panel) !important;
+  color: var(--ags-text) !important;
+}
+
+/* ---------------------------------------------------------------------
+   Respect reduced-motion preferences — the app's motion is already
+   minimal (see DESIGN.md §7), but the little that exists (parcel-select
+   scale, copy-button checkmark) should still honor this.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,76 @@
+# AgriSense — Cursor Rules
+
+You are working on AgriSense, a satellite-based crop advisory app built for
+Smart India Hackathon (target theme: Agriculture, FoodTech & Rural
+Development — closest matching PS: "Smart Crop Advisory System for Small
+and Marginal Farmers"). Read PRD.md, ARCHITECTURE.md, and DESIGN.md before
+making non-trivial changes. This file is the fast-reference summary.
+
+## Project shape (don't relitigate these)
+
+- Single-page React app. Everything lives in `src/App.jsx` (~1500 lines,
+  intentionally not split yet — see ARCHITECTURE.md for why and when to split).
+- No router, no global state library. `useState`/`useMemo` in `App()` is the
+  entire state model, passed down as props.
+- Local Node backend (`server.mjs`) is OPTIONAL. The app must always render
+  and be demoable with zero backend running, falling back to static JSON
+  snapshots in `src/data/`. Never write a feature that hard-requires the
+  backend to be reachable.
+- Two top-level views: **Officer/Detailed** (default-capable dense dashboard)
+  and **Farmer Mode** (default view, large touch targets, plain language,
+  EN/HI toggle). They are DIFFERENT designs for different users, not the
+  same UI at two sizes — see DESIGN.md before "simplifying" one into the other.
+
+## Hard rules
+
+1. **Never fabricate a "real data" claim.** Every simulated value (crop
+   type, growth stage, historical trend) must carry a visible label or
+   inline comment saying it's simulated, and never be styled identically to
+   a real-data badge (`REAL — Sentinel-2/1` badge pattern in the existing
+   code). This project's credibility rests on being honest about
+   real-vs-simulated; judges probe this specifically.
+2. **All farmer-facing strings go through the `T` translation dict** (`T.en`
+   / `T.hi`), never hardcoded English in `FarmerView` or its children. If you
+   add a farmer-facing string, add both language keys in the same edit.
+3. **Officer-facing strings stay in English**, mono/technical tone
+   consistent with the existing dashboard (mm, m³, %, confidence scores).
+   Don't translate or simplify these without being asked.
+4. **Deterministic simulation only.** Any simulated data (fields, stress
+   history) must be seeded (`mulberry32` + a seed derived from stable
+   inputs like region bounds or field ID) — never `Math.random()` directly.
+   The demo must look identical across reloads for the same region.
+5. **`regionBounds` is the single source of truth for location.** Don't
+   introduce a second notion of "current area" (e.g. a separate lat/lon
+   state) — always read/write through `regionBounds` /
+   `setRegionBounds`, using `boundsFromCenter()` if recentering without
+   resizing.
+6. **No new required npm dependencies** without checking they can install
+   via plain `npm install` — this app must build clean on a judge's laptop
+   during a live demo with no prior setup beyond `npm install`.
+7. **Never commit real credentials.** `service-account.json` and `.env`
+   (Bhuvan token, Earth Engine key) are placeholders/gitignored in the repo
+   template — if you touch backend auth code, keep it that way.
+
+## Code style
+
+- Function components, no classes.
+- Inline `style={{ ... }}` using the `C` color-token object for anything
+  colored; Tailwind utility classes for layout/spacing only. Don't invent
+  new hardcoded hex colors — add to `C` if a new token is genuinely needed.
+- Keep components in `src/App.jsx` unless a component both (a) exceeds
+  ~150 lines and (b) has no shared state with `App()` beyond props — then
+  it can move to `src/components/`. Nothing currently qualifies.
+- Comments explaining *why* (especially "why this is simulated / why this
+  design choice") are valued here more than usual — this codebase is read
+  by hackathon judges, not just future-you.
+
+## When asked to add a feature
+
+1. Check PHASES.md — is this in the current phase? If it's a later-phase
+   item, flag that before building it.
+2. Check whether it needs a Farmer Mode counterpart, an Officer Mode
+   counterpart, or both (see DESIGN.md's "two audiences" framing).
+3. If it touches data that could be real vs. simulated, default to
+   labeling it simulated unless a real source is actually wired up.
+4. Update PRD.md/PHASES.md status if the feature completes or changes scope
+   — don't let these docs silently drift from the code.

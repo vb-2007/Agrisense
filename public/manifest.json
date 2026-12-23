@@ -1,0 +1,13 @@
+{
+  "name": "AgriSense — crop & moisture advisory",
+  "short_name": "AgriSense",
+  "description": "Satellite-based crop stress and irrigation advisory for pilot-region fields",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0F0C",
+  "theme_color": "#0A0F0C",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

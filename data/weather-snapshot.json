@@ -1,0 +1,8 @@
+[
+  { "main": "Clouds", "tempMin": 22, "tempMax": 29, "rainMm": 4.2, "humidity": 78 },
+  { "main": "Rain", "tempMin": 21, "tempMax": 27, "rainMm": 12.5, "humidity": 85 },
+  { "main": "Rain", "tempMin": 21, "tempMax": 26, "rainMm": 8.1, "humidity": 83 },
+  { "main": "Clouds", "tempMin": 22, "tempMax": 28, "rainMm": 2.0, "humidity": 76 },
+  { "main": "Clear", "tempMin": 20, "tempMax": 30, "rainMm": 0, "humidity": 62 },
+  { "main": "Clear", "tempMin": 19, "tempMax": 31, "rainMm": 0, "humidity": 58 }
+]
